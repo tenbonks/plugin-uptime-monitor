@@ -1,0 +1,206 @@
+/* ── Uptime Monitor Admin Styles ── */
+:root {
+  --upm-green:   #28a745;
+  --upm-red:     #dc3545;
+  --upm-grey:    #6c757d;
+  --upm-brand:   #003F2E;
+  --upm-accent:  #F6BC3F;
+  --upm-light:   #f8f9fa;
+  --upm-border:  #dee2e6;
+  --upm-radius:  8px;
+}
+
+/* ── Layout ── */
+.upm-wrap { max-width: 1400px; }
+
+.upm-page-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px !important;
+  margin-bottom: 24px !important;
+}
+
+.upm-logo { font-size: 26px; line-height: 1; }
+
+/* ── Summary Cards ── */
+.upm-summary-cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 900px) {
+  .upm-summary-cards { grid-template-columns: repeat(2, 1fr); }
+}
+
+.upm-card {
+  background: #fff;
+  border: 1px solid var(--upm-border);
+  border-radius: var(--upm-radius);
+  padding: 20px 24px;
+  border-left: 5px solid var(--upm-border);
+  transition: box-shadow .15s;
+}
+.upm-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,.08); }
+
+.upm-card--total  { border-left-color: var(--upm-grey); }
+.upm-card--up     { border-left-color: var(--upm-green); }
+.upm-card--down   { border-left-color: var(--upm-red); }
+.upm-card--unknown { border-left-color: var(--upm-accent); }
+
+.upm-card__num {
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.upm-card--up    .upm-card__num { color: var(--upm-green); }
+.upm-card--down  .upm-card__num { color: var(--upm-red); }
+.upm-card--total .upm-card__num { color: var(--upm-brand); }
+
+.upm-card__label { color: var(--upm-grey); font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+
+/* ── Alert Banner ── */
+.upm-alert-banner {
+  background: #fff3cd;
+  border: 1px solid #ffc107;
+  border-radius: var(--upm-radius);
+  padding: 12px 18px;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+.upm-alert-banner a { font-weight: 700; }
+
+/* ── Section header ── */
+.upm-section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.upm-section-header h2 { margin: 0; }
+.upm-section-header small { color: var(--upm-grey); }
+
+/* ── Table ── */
+.upm-table { border-radius: var(--upm-radius); overflow: hidden; }
+.upm-table th { background: var(--upm-brand); color: #fff; }
+.upm-table thead th:first-child { border-radius: var(--upm-radius) 0 0 0; }
+.upm-table thead th:last-child  { border-radius: 0 var(--upm-radius) 0 0; }
+
+.upm-row--down   { background: #fff5f5 !important; }
+.upm-row--up     { }
+.upm-row--unknown { background: #fffbf0 !important; }
+
+.upm-url-cell { min-width: 220px; }
+.upm-url-cell a { font-weight: 600; text-decoration: none; }
+.upm-url-cell a:hover { text-decoration: underline; }
+.upm-url-small { display: block; color: var(--upm-grey); font-size: 12px; word-break: break-all; }
+
+.upm-label-tag {
+  display: inline-block;
+  background: #e9ecef;
+  border-radius: 4px;
+  padding: 1px 6px;
+  font-size: 11px;
+  margin-left: 6px;
+  color: #495057;
+}
+
+.upm-error-text { color: var(--upm-red); font-size: 12px; }
+
+/* ── Badges ── */
+.upm-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.upm-badge--up      { background: #d4edda; color: #155724; }
+.upm-badge--down    { background: #f8d7da; color: #721c24; }
+.upm-badge--unknown { background: #fff3cd; color: #856404; }
+
+/* ── Toggle Switch ── */
+.upm-toggle { position: relative; display: inline-block; width: 42px; height: 22px; }
+.upm-toggle input { opacity: 0; width: 0; height: 0; }
+
+.upm-toggle__slider {
+  position: absolute; inset: 0;
+  background: #ccc;
+  border-radius: 22px;
+  cursor: pointer;
+  transition: background .2s;
+}
+.upm-toggle__slider::before {
+  content: '';
+  position: absolute;
+  height: 16px; width: 16px;
+  left: 3px; bottom: 3px;
+  background: #fff;
+  border-radius: 50%;
+  transition: transform .2s;
+}
+.upm-toggle input:checked + .upm-toggle__slider { background: var(--upm-green); }
+.upm-toggle input:checked + .upm-toggle__slider::before { transform: translateX(20px); }
+
+/* ── Add site box ── */
+.upm-add-site-box {
+  background: #fff;
+  border: 1px solid var(--upm-border);
+  border-radius: var(--upm-radius);
+  padding: 20px 24px;
+  margin-bottom: 20px;
+}
+.upm-add-site-box h2 { margin-top: 0; }
+
+.upm-add-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.upm-add-row .regular-text { flex: 1; min-width: 200px; }
+
+/* ── Bulk bar ── */
+.upm-bulk-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+.upm-bulk-sep { color: var(--upm-border); }
+
+/* ── Inline error ── */
+.upm-inline-error { color: var(--upm-red); font-size: 13px; }
+
+/* ── Settings ── */
+.upm-settings-box {
+  background: #fff;
+  border: 1px solid var(--upm-border);
+  border-radius: var(--upm-radius);
+  padding: 24px;
+  max-width: 800px;
+}
+.upm-settings-box h2 { border-bottom: 1px solid var(--upm-border); padding-bottom: 8px; }
+.upm-save-row { margin-top: 20px; display: flex; align-items: center; }
+
+/* ── Disabled rows ── */
+.upm-site-row.upm-disabled { opacity: .5; }
+
+/* ── Check all button ── */
+.upm-check-all-btn { margin-left: auto !important; display: flex; align-items: center; gap: 6px; }
+
+/* ── Spinner inside buttons ── */
+.button .spinner { float: none !important; margin: 0 !important; visibility: hidden; vertical-align: middle; }
+.button.is-loading .spinner { visibility: visible; }
+
+/* ── Edit mode inputs ── */
+.upm-edit-url, .upm-edit-label { width: 48%; box-sizing: border-box; margin-right: 2%; }
+
+/* ── CB column ── */
+.upm-cb { width: 30px; }
